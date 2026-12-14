@@ -1,0 +1,30 @@
+# Aturan Proyek
+
+Berlaku untuk prompt ini dan semua prompt berikutnya di proyek ini.
+
+## Skill Wajib
+
+- Selalu terapkan disiplin kode minimal dari `ponytail`: perubahan sekecil mungkin yang benar-benar menyelesaikan tugas, tanpa abstraksi atau dependensi yang tidak perlu.
+- Selalu terapkan larangan copywriting/desain klise dari `anti-slop`: tanpa tagline kosong, tanpa emoji sebagai ikon, tanpa gradien ungu generik, tanpa metrik atau testimoni karangan.
+- Selalu terapkan standar visual `ui-ux-pro-max`: hierarki jelas, kontras teks minimal 4.5:1, target sentuh 44px, focus state terlihat, dan `prefers-reduced-motion` dihormati.
+
+## Struktur
+
+- Semua kode sumber wajib berada di `src/` pada root ini.
+- Dilarang membuat subfolder proyek baru di dalam root ini.
+- Halaman adalah satu dokumen scroll editorial: Navbar, Hero, `(01)` Selected Work, `(02)` Creative, `(03)` About, `(04)` Work History, `(05)` Digital Offerings, Footer. Tidak ada kanvas 3D latar penuh layar.
+
+## Performa 3D (Wajib)
+
+1. Satu-satunya scene 3D adalah panggung Liquid Glass berbingkai di Hero (`HeroSpline.tsx`). `<Canvas>` wajib memakai `dpr={[1, 1.5]}` dan `performance={{ min: 0.5 }}`.
+2. Panggung 3D wajib di-pause/unmount otomatis lewat `IntersectionObserver` saat keluar viewport, tanpa daftar frame saat tidak terlihat.
+3. Di perangkat mobile (`window.innerWidth < 768`) atau `prefers-reduced-motion`, ganti scene real-time dengan fallback CSS kaca ultra-ringan dan matikan bayangan (`shadows={false}`).
+4. Refraksi kaca memakai `MeshPhysicalMaterial` dari `@react-three/drei` (environment studio lokal, bukan aset eksternal). Tidak ada aset `.glb` kecuali nanti ditambahkan dengan `<Suspense>` dan Draco compression.
+
+## Konsistensi Visual
+
+- Background utama `#09090B`; permukaan kartu `#131316` dengan border `1px solid rgba(255,255,255,0.08)` dan radius `rounded-2xl` / `rounded-3xl`.
+- Teks utama `#FAFAFA`, sekunder `#A1A1AA`, muted `#71717A`.
+- Aksen: White (`#FFFFFF`, teks tombol `#09090B`), Sky Blue `#38BDF8`, Amber Gold `#F59E0B`.
+- Tipografi: `Plus Jakarta Sans` (heading & body), `JetBrains Mono` (indeks `(01)`–`(05)`, tag, kode). Tanpa serif italic dekoratif.
+- Motion: Lenis + GSAP ScrollTrigger, fade-up halus, `prefers-reduced-motion` mematikan animasi non-esensial.
